@@ -1,11 +1,11 @@
 import streamlit as st
 from streamlit_calendar import calendar
 from datetime import datetime, time
+import requests
+import urllib.parse
 
-# Configurazione pagina
 st.set_page_config(page_title="Agenda di Hogwarts", page_icon="⚡", layout="wide")
 
-# Colori delle 4 Case di Hogwarts
 CASE_HOGWARTS = {
     "🦁 Grifondoro": {"bg": "#740001", "border": "#D3A625"},
     "🐍 Serpeverde": {"bg": "#1A472A", "border": "#AAAAAA"},
@@ -14,60 +14,63 @@ CASE_HOGWARTS = {
     "📜 Generale / Ministero": {"bg": "#4A3525", "border": "#D4AF37"},
 }
 
-# CSS Personalizzato: Font Google (Cinzel) + Sfondo Pergamena + Stile Oro/Bordeaux
+def invia_gufo_whatsapp(numero, api_key, messaggio):
+    testo_codificato = urllib.parse.quote(messaggio)
+    url = f"https://callmebot.com{numero}&text={testo_codificato}&apikey={api_key}"
+    try:
+        risposta = requests.get(url, timeout=10)
+        return risposta.status_code == 200
+    except Exception:
+        return False
+
 st.markdown("""
     <style>
     @import url('https://googleapis.com');
 
-    /* Sfondo principale stile pergamena antica */
     .stApp {
-        background-color: #F4EBD9;
-        background-image: radial-gradient(#E6D5B8 1px, transparent 1px);
-        background-size: 20px 20px;
-        color: #2C1E16;
-        font-family: 'Lora', serif;
+        background-color: #F4EBD9 !important;
+        background-image: radial-gradient(#E6D5B8 1px, transparent 1px) !important;
+        background-size: 20px 20px !important;
+        color: #2C1E16 !important;
+        font-family: 'Lora', serif !important;
     }
-
-    /* Titoli in stile Hogwarts */
     h1, h2, h3 {
         font-family: 'Cinzel', serif !important;
         color: #5C0001 !important;
         text-shadow: 1px 1px 2px rgba(211, 166, 37, 0.4);
     }
-
-    /* Barra laterale scura stile sala comune */
-    [data-testid="stSidebar"] {
-        background-color: #241914;
-        color: #F4EBD9;
+    section[data-testid="stSidebar"] {
+        background-color: #241914 !important;
         border-right: 3px solid #D3A625;
     }
-    [data-testid="stSidebar"] h1, [data-testid="stSidebar"] h2, [data-testid="stSidebar"] label {
+    section[data-testid="stSidebar"] * {
+        color: #F4EBD9 !important;
+    }
+    section[data-testid="stSidebar"] h1, section[data-testid="stSidebar"] h2 {
         color: #D3A625 !important;
     }
-
-    /* Pulsanti dorati */
+    section[data-testid="stSidebar"] input, section[data-testid="stSidebar"] select {
+        color: #2C1E16 !important;
+        background-color: #F4EBD9 !important;
+    }
     .stButton>button {
-        background-color: #740001;
-        color: #F4EBD9;
-        border: 2px solid #D3A625;
-        font-family: 'Cinzel', serif;
-        font-weight: bold;
-        border-radius: 8px;
-        transition: 0.3s;
+        background-color: #740001 !important;
+        color: #F4EBD9 !important;
+        border: 2px solid #D3A625 !important;
+        font-family: 'Cinzel', serif !important;
+        font-weight: bold !important;
+        border-radius: 8px !important;
     }
     .stButton>button:hover {
-        background-color: #D3A625;
-        color: #241914;
-        border-color: #740001;
+        background-color: #D3A625 !important;
+        color: #241914 !important;
     }
     </style>
 """, unsafe_allow_html=True)
 
-# Intestazione
 st.title("⚡ Agenda Magica di Hogwarts")
-st.markdown("*"Giuro solennemente di non avere buone intenzioni..."*")
+st.markdown("*Giuro solennemente di non avere buone intenzioni...*")
 
-# Eventi iniziali a tema
 if "eventi" not in st.session_state:
     oggi = datetime.now().strftime("%Y-%m-%d")
     st.session_state.eventi = [
@@ -87,11 +90,15 @@ if "eventi" not in st.session_state:
         }
     ]
 
-# Barra laterale per creare nuovi impegni magici
 with st.sidebar:
-    st.header("🦉 Nuovo Gufo / Impegno")
+    st.header("🦉 Impostazioni Gufo WhatsApp")
+    numero_wa = st.text_input("Tuo numero (con prefisso)", placeholder="Es. +393331234567")
+    api_key_wa = st.text_input("API Key CallMeBot", type="password", placeholder="Es. 123456")
+    
+    st.markdown("---")
+    st.header("✨ Nuovo Impegno")
     with st.form("form_magico", clear_on_submit=True):
-        titolo = st.text_input("Incantesimo o Evento", placeholder="Es. Difesa contro le Arti Oscure...")
+        titolo = st.text_input("Incantesimo o Evento", placeholder="Es. Esame di Trasfigurazione")
         casa = st.selectbox("Casa / Categoria", list(CASE_HOGWARTS.keys()))
         data = st.date_input("Data", value=datetime.now())
         
@@ -101,7 +108,8 @@ with st.sidebar:
         with col2:
             ora_fine = st.time_input("Fine", value=time(11, 30))
             
-        invia = st.form_submit_button("✨ Evoca nel Calendario")
+        invia_subito_wa = st.checkbox("Invia subito promemoria su WhatsApp", value=True)
+        invia = st.form_submit_button("🪄 Evoca nel Calendario")
 
         if invia and titolo:
             inizio_iso = datetime.combine(data, ora_inizio).isoformat()
@@ -115,12 +123,45 @@ with st.sidebar:
                 "backgroundColor": colori_scelti["bg"],
                 "borderColor": colori_scelti["border"],
             })
-            st.success("Fatto! Evento aggiunto alla pergamena.")
+            st.success("Evento aggiunto alla pergamena!")
 
-# Personalizzazione grafica interna del calendario
+            if invia_subito_wa:
+                if numero_wa and api_key_wa:
+                    testo_msg = (
+                        f"🦉 *Posta via Gufo da Hogwarts!*\n\n"
+                        f"📌 *Impegno:* {titolo}\n"
+                        f"🏰 *Casa:* {casa}\n"
+                        f"📅 *Data:* {data.strftime('%d/%m/%Y')}\n"
+                        f"⏰ *Orario:* {ora_inizio.strftime('%H:%M')} - {ora_fine.strftime('%H:%M')}"
+                    )
+                    if invia_gufo_whatsapp(numero_wa, api_key_wa, testo_msg):
+                        st.toast("🦉 Gufo WhatsApp spedito con successo!")
+                    else:
+                        st.error("Il gufo si è perso! Controlla numero e API Key.")
+                else:
+                    st.warning("Inserisci numero e API Key in alto per ricevere il messaggio WhatsApp.")
+
+    st.markdown("---")
+    if st.button("📜 Invia Riepilogo Oggi su WhatsApp"):
+        if numero_wa and api_key_wa:
+            oggi_str = datetime.now().strftime("%Y-%m-%d")
+            eventi_oggi = [e for e in st.session_state.eventi if e["start"].startswith(oggi_str)]
+            
+            if eventi_oggi:
+                lista_testo = "\n".join([f"- {e['title']} (ore {e['start'][11:16]})" for e in eventi_oggi])
+                msg_riepilogo = f"⚡ *Agenda di Hogwarts per oggi:*\n\n{lista_testo}\n\n_Fatto il misfatto!_"
+                if invia_gufo_whatsapp(numero_wa, api_key_wa, msg_riepilogo):
+                    st.success("Riepilogo inviato su WhatsApp!")
+                else:
+                    st.error("Errore durante l'invio.")
+            else:
+                st.info("Nessun impegno previsto per oggi.")
+        else:
+            st.warning("Inserisci numero e API Key in alto.")
+
 custom_css = """
     .fc {
-        background-color: rgba(255, 250, 240, 0.85);
+        background-color: rgba(255, 250, 240, 0.9);
         padding: 15px;
         border-radius: 12px;
         border: 2px solid #D3A625;
@@ -165,10 +206,16 @@ stato_calendario = calendar(
     key="calendario_hogwarts"
 )
 
-# Dettaglio evento al click
 if stato_calendario.get("eventClick"):
     ev = stato_calendario["eventClick"]["event"]
-    st.info(f"🪄 **Dettagli evento selezionato:** {ev['title']} — Inizio: {ev['start']}")
+    st.info(f"🪄 **Dettagli evento:** {ev['title']} — Inizio: {ev['start']}")
+    if st.button("🦉 Rimanda questo promemoria su WhatsApp"):
+        if numero_wa and api_key_wa:
+            msg = f"🦉 *Promemoria Magico:* {ev['title']}\n📅 Data e ora: {ev['start'].replace('T', ' ')}"
+            if invia_gufo_whatsapp(numero_wa, api_key_wa, msg):
+                st.success("Promemoria inviato su WhatsApp!")
+        else:
+            st.warning("Inserisci numero e API Key nella barra laterale.")
 
 st.markdown("---")
 st.caption("✨ *Fatto il misfatto.*")
