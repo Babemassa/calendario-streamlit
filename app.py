@@ -35,27 +35,39 @@ st.markdown("""
 }
 .cartiglio-mappa {
     border: 3px double #4A2511;
-    background-color: rgba(242, 226, 198, 0.8);
-    padding: 16px;
+    background-color: rgba(242, 226, 198, 0.85);
+    padding: 20px;
     border-radius: 4px;
     text-align: center;
     box-shadow: inset 0 0 25px rgba(92, 51, 23, 0.25);
     margin-bottom: 20px;
 }
 .titolo-mappa {
-    font-family: 'IM Fell English SC', serif !important;
-    font-size: 2.3rem !important;
+    font-family: 'Cinzel Decorative', serif !important;
+    font-weight: 900 !important;
+    font-size: 2.5rem !important;
     color: #4A1C11 !important;
-    letter-spacing: 2px;
+    letter-spacing: 3px;
+    line-height: 1.2;
 }
-.motto-mappa {
-    font-family: 'Tangerine', cursive !important;
-    font-size: 2.2rem !important;
+.sottotitolo-mappa {
+    font-family: 'IM Fell English', serif !important;
+    font-style: italic !important;
+    font-size: 1.2rem !important;
     color: #5C2C16 !important;
+    margin-top: 4px;
+}
+.motto-calligrafia {
+    font-family: 'Pinyon Script', cursive !important;
+    font-size: 2.4rem !important;
+    color: #4A1C11 !important;
+    margin-top: 6px;
 }
 h1, h2, h3 {
-    font-family: 'IM Fell English SC', serif !important;
+    font-family: 'Cinzel Decorative', serif !important;
+    font-size: 1.4rem !important;
     color: #4A1C11 !important;
+    letter-spacing: 1px;
 }
 section[data-testid="stSidebar"] {
     background-color: #D4B996 !important;
@@ -66,7 +78,8 @@ section[data-testid="stSidebar"] * {
     font-family: 'IM Fell English', serif !important;
 }
 section[data-testid="stSidebar"] h2 {
-    font-family: 'IM Fell English SC', serif !important;
+    font-family: 'Cinzel Decorative', serif !important;
+    font-size: 1.25rem !important;
     color: #4A1C11 !important;
 }
 section[data-testid="stSidebar"] input, section[data-testid="stSidebar"] select {
@@ -77,12 +90,15 @@ section[data-testid="stSidebar"] input, section[data-testid="stSidebar"] select 
     background-color: #5C1A12 !important;
     color: #F3E5D0 !important;
     border: 2px double #D4AF37 !important;
-    font-family: 'IM Fell English SC', serif !important;
+    font-family: 'Cinzel Decorative', serif !important;
+    font-size: 0.85rem !important;
+    font-weight: bold !important;
 }
 </style>
 <div class="cartiglio-mappa">
-    <div class="titolo-mappa">👣 I Signori Lunastorta, Codaliscia, Felpato e Ramoso 👣</div>
-    <div class="motto-mappa">« Giuro solennemente di non avere buone intenzioni »</div>
+    <div class="titolo-mappa">Mappa del Malandrino</div>
+    <div class="sottotitolo-mappa">I Signori Lunastorta, Codaliscia, Felpato e Ramoso sono orgogliosi di presentare</div>
+    <div class="motto-calligrafia">« Giuro solennemente di non avere buone intenzioni »</div>
 </div>
 """, unsafe_allow_html=True)
 
@@ -94,11 +110,11 @@ if "eventi" not in st.session_state:
     ]
 
 with st.sidebar:
-    st.header("🦉 Posta via Gufo (WhatsApp)")
-    numero_wa = st.text_input("Numero con prefisso", placeholder="Es. +393331234567")
+    st.header("🦉 Posta via Gufo")
+    numero_wa = st.text_input("Numero WhatsApp", placeholder="Es. +393331234567")
     api_key_wa = st.text_input("Chiave CallMeBot", type="password", placeholder="Es. 123456")
     st.markdown("---")
-    st.header("✒️ Traccia Nuovi Passi")
+    st.header("✒️ Nuovi Passi")
     with st.form("form_mappa", clear_on_submit=True):
         titolo = st.text_input("Luogo o Impegno", placeholder="Es. Hogsmeade")
         malandrino = st.selectbox("Inchiostro", list(INCHIOSTRI.keys()))
@@ -125,7 +141,7 @@ with st.sidebar:
                     st.error("Errore invio gufo.")
 
     st.markdown("---")
-    if st.button("📜 Invia Mappa di Oggi su WhatsApp"):
+    if st.button("📜 Invia Mappa di Oggi"):
         if numero_wa and api_key_wa:
             oggi_str = datetime.now().strftime("%Y-%m-%d")
             ev_oggi = [e for e in st.session_state.eventi if e["start"].startswith(oggi_str)]
@@ -138,7 +154,11 @@ with st.sidebar:
         else:
             st.warning("Inserisci numero e chiave in alto.")
 
-css_cal = ".fc { background-color: rgba(242, 226, 198, 0.85); padding: 15px; border: 3px double #4A2511; font-family: 'IM Fell English', serif; color: #3B2314; } .fc-toolbar-title { font-family: 'IM Fell English SC', serif; color: #4A1C11; } .fc-button-primary { background-color: #4A2511 !important; border-color: #D4AF37 !important; }"
+css_cal = """
+.fc { background-color: rgba(242, 226, 198, 0.85); padding: 15px; border: 3px double #4A2511; font-family: 'IM Fell English', serif; color: #3B2314; }
+.fc-toolbar-title { font-family: 'Cinzel Decorative', serif !important; color: #4A1C11 !important; font-size: 1.5rem !important; }
+.fc-button-primary { background-color: #4A2511 !important; border-color: #D4AF37 !important; font-family: 'Cinzel Decorative', serif !important; font-size: 0.8rem !important; }
+"""
 
 opzioni = {
     "editable": True,
@@ -158,4 +178,4 @@ if stato.get("eventClick"):
         if invia_gufo(numero_wa, api_key_wa, f"👣 *Promemoria:* {ev['title']} ({ev['start'].replace('T', ' ')})"):
             st.success("Inviato!")
 
-st.markdown("<div style='text-align:center; font-family:Tangerine,cursive; font-size:2rem; color:#4A1C11; margin-top:20px;'>« Fatto il misfatto » 👣</div>", unsafe_allow_html=True)
+st.markdown("<div style='text-align:center; font-family:\"Pinyon Script\", cursive; font-size:2.4rem; color:#4A1C11; margin-top:20px;'>« Fatto il misfatto » 👣</div>", unsafe_allow_html=True)
