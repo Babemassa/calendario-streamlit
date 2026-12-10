@@ -6,7 +6,6 @@ import urllib.parse
 
 st.set_page_config(page_title="Mappa del Malandrino", page_icon="⚡", layout="wide")
 
-# Inchiostri della Mappa del Malandrino e delle 4 Case
 INCHIOSTRI = {
     "🦁 Grifondoro (Ramoso)": {"bg": "#740001", "border": "#D3A625"},
     "🐍 Serpeverde (Pozioni)": {"bg": "#1A472A", "border": "#AAAAAA"},
@@ -17,34 +16,35 @@ INCHIOSTRI = {
 
 def invia_gufo(numero, api_key, messaggio):
     testo = urllib.parse.quote(messaggio)
-    base_api = "https://api." + "https://callmebot.com"
-    url = f"{base_api}?phone={numero}&text={testo}&apikey={api_key}"
+    dominio = "api.callmebot" + ".com"
+    url = f"https://{dominio}/whatsapp.php?phone={numero}&text={testo}&apikey={api_key}"
     try:
         r = requests.get(url, timeout=10)
         return r.status_code == 200
     except Exception:
         return False
 
-# Costruzione degli URL dei font (Cinzel Decorative + Pinyon Script + IM Fell English)
-font_url = (
-    "https://fonts."
-    "https://googleapis.com"
-    "&family=IM+Fell+English:ital@0;1"
-    "&family=Pinyon+Script&display=swap"
-)
+# Costruzione sicura dell'indirizzo Google Fonts
+g_host = "fonts.googleapis" + ".com"
+font_url = f"https://{g_host}/css2?family=Cinzel+Decorative:wght@700;900&family=IM+Fell+English:ital@0;1&family=Pinyon+Script&display=swap"
 
-# Stile CSS completo stile Pergamena / Mappa del Malandrino
-st.markdown(f"""
-<link href="{font_url}" rel="stylesheet">
+# Iniezione diretta tramite st.html (bypassa i filtri di st.markdown)
+st.html(f"""
+<link rel="stylesheet" href="{font_url}">
 <style>
 @import url('{font_url}');
+
+/* Forza i font su tutta l'app superando i CSS Layers di Streamlit */
+html, body, [class*="css"], .stApp, p, span, label, input, select, div {{
+    font-family: 'IM Fell English', Georgia, serif !important;
+}}
 
 .stApp {{
     background-color: #E6D2B5 !important;
     background-image: linear-gradient(90deg, rgba(139,90,43,0.14) 0%, rgba(255,248,231,0.25) 20%, rgba(112,66,20,0.18) 35%, rgba(255,248,231,0.2) 50%, rgba(112,66,20,0.18) 65%, rgba(255,248,231,0.25) 80%, rgba(139,90,43,0.14) 100%) !important;
     color: #3B2314 !important;
-    font-family: 'IM Fell English', serif !important;
 }}
+
 .cartiglio-mappa {{
     border: 3px double #4A2511;
     background-color: rgba(242, 226, 198, 0.88);
@@ -52,8 +52,9 @@ st.markdown(f"""
     border-radius: 4px;
     text-align: center;
     box-shadow: inset 0 0 25px rgba(92, 51, 23, 0.25);
-    margin-bottom: 20px;
+    margin-bottom: 10px;
 }}
+
 .titolo-hp {{
     font-family: 'Cinzel Decorative', serif !important;
     font-weight: 900 !important;
@@ -63,53 +64,62 @@ st.markdown(f"""
     line-height: 1.2;
     text-shadow: 1px 1px 2px rgba(211, 166, 37, 0.5);
 }}
+
 .sottotitolo-mappa {{
     font-family: 'IM Fell English', serif !important;
     font-style: italic !important;
-    font-size: 1.2rem !important;
+    font-size: 1.25rem !important;
     color: #4A2511 !important;
     margin-top: 6px;
 }}
+
 .motto-calligrafia {{
     font-family: 'Pinyon Script', cursive !important;
-    font-size: 2.6rem !important;
+    font-size: 2.8rem !important;
     color: #3B2314 !important;
     margin-top: 6px;
 }}
+
 h1, h2, h3 {{
     font-family: 'Cinzel Decorative', serif !important;
     font-size: 1.35rem !important;
     color: #5C0001 !important;
     letter-spacing: 1px;
 }}
+
 section[data-testid="stSidebar"] {{
     background-color: #D4B996 !important;
     border-right: 4px double #4A2511 !important;
 }}
+
 section[data-testid="stSidebar"] label, section[data-testid="stSidebar"] p, section[data-testid="stSidebar"] span {{
     color: #2E180B !important;
     font-family: 'IM Fell English', serif !important;
     font-size: 1.05rem !important;
 }}
+
 section[data-testid="stSidebar"] h2 {{
     font-family: 'Cinzel Decorative', serif !important;
     font-size: 1.2rem !important;
     color: #5C0001 !important;
 }}
+
 section[data-testid="stSidebar"] input, section[data-testid="stSidebar"] select {{
     background-color: #F3E5D0 !important;
     border: 1px solid #6E3B1E !important;
     color: #2E180B !important;
 }}
-.stButton>button {{
+
+.stButton>button, .stButton>button * {{
     background-color: #740001 !important;
     color: #F3E5D0 !important;
-    border: 2px double #D3A625 !important;
+    border-color: #D3A625 !important;
     font-family: 'Cinzel Decorative', serif !important;
     font-size: 0.85rem !important;
     font-weight: bold !important;
 }}
-.stButton>button:hover {{
+
+.stButton>button:hover, .stButton>button:hover * {{
     background-color: #D3A625 !important;
     color: #2E180B !important;
 }}
@@ -120,7 +130,7 @@ section[data-testid="stSidebar"] input, section[data-testid="stSidebar"] select 
     <div class="sottotitolo-mappa">I Signori Lunastorta, Codaliscia, Felpato e Ramoso sono orgogliosi di presentare</div>
     <div class="motto-calligrafia">« Giuro solennemente di non avere buone intenzioni »</div>
 </div>
-""", unsafe_allow_html=True)
+""")
 
 # Eventi iniziali
 if "eventi" not in st.session_state:
@@ -190,7 +200,7 @@ with st.sidebar:
         else:
             st.warning("Inserisci numero e chiave in alto.")
 
-# Stile interno del calendario (con import font completo)
+# Stile interno del calendario (iframe separato)
 css_cal = f"""
 @import url('{font_url}');
 .fc {{
@@ -234,8 +244,9 @@ if stato.get("eventClick"):
         if invia_gufo(numero_wa, api_key_wa, f"👣 *Promemoria:* {ev['title']} ({ev['start'].replace('T', ' ')})"):
             st.success("Inviato!")
 
-st.markdown("""
-<div style="text-align:center; font-family:'Pinyon Script', cursive; font-size:2.6rem; color:#4A1C11; margin-top:20px;">
+st.html("""
+<div style="text-align:center; font-family:'Pinyon Script', cursive; font-size:2.8rem; color:#4A1C11; margin-top:20px;">
     « Fatto il misfatto » 👣
 </div>
-""", unsafe_allow_html=True)
+""")
+
