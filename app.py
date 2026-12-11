@@ -27,7 +27,6 @@ if "membri_weasley" not in st.session_state:
         "Harry": "Hogwarts 🏰"
     }
 
-# Allineamento rigoroso del nome della pagina iniziale
 if "pagina_attiva" not in st.session_state:
     st.session_state.pagina_attiva = "🏠 Sala Comune"
 
@@ -101,7 +100,6 @@ st.sidebar.markdown("<h2 style='font-size: 1.5rem; text-align: center;'>📜 Ind
 def aggiorna_da_sidebar():
     st.session_state.pagina_attiva = st.session_state.scelta_sidebar
 
-# Lista delle pagine perfettamente identica ovunque per evitare errori di indice
 pagine_disponibili = ["🏠 Sala Comune", "📅 Mappa del Malandrino", "⚙️ Decreto Didattico"]
 
 schermata = st.sidebar.radio(
@@ -137,13 +135,11 @@ if schermata == "🏠 Sala Comune":
     fig = go.Figure()
     angoli = np.linspace(0, 360, num_posizioni, endpoint=False)
     
-    # Testi del quadrante ad anello dorato
     fig.add_trace(go.Scatterpolar(
         r=[1]*num_posizioni, theta=angoli, mode="text", text=posizioni,
         textfont=dict(size=14, color="#ffcc00", family="Cinzel Decorative")
     ))
     
-    # Lancette magiche colorate per ogni mago
     colori_magici = ["#740001", "#1a472a", "#0e1a40", "#ffec6e", "#e67e22", "#9b59b6", "#1abc9c", "#d35400", "#7f8c8d"]
     for i, (membro, loc) in enumerate(st.session_state.membri_weasley.items()):
         if loc in posizioni:
@@ -167,7 +163,6 @@ if schermata == "🏠 Sala Comune":
     )
     st.plotly_chart(fig, use_container_width=True)
     
-    # Pannello Incantesimo di Tracciamento
     st.markdown("### 🪄 Incantesimo di Localizzazione Homonculous")
     col1, col2 = st.columns(2)
     with col1:
@@ -200,7 +195,6 @@ elif schermata == "📅 Mappa del Malandrino":
         "initialView": "dayGridMonth"
     }
     
-    # Integrazione grafica di FullCalendar nello stile Hogwarts scuro
     st.markdown("""
         <style>
         .fc { background: #1c1510 !important; color: #ffcc00 !important; font-family: 'Goudy Bookletter 1911', serif; border: 1px solid #8c6d3d; }
@@ -229,3 +223,12 @@ elif schermata == "📅 Mappa del Malandrino":
         st.rerun()
         
     if resultado_cal.get("eventClick"):
+        ev_cliccato = resultado_cal["eventClick"]["event"]
+        st.info(f"🔮 **Pergamena di Rivelazione:** {ev_cliccato['title']} (Inizio programmato: {ev_cliccato['start']})")
+
+# ---------------------------------------------------------
+# 3. PAGINA GESTIONE: DECRETI DIDATTICI
+# ---------------------------------------------------------
+
+        
+
