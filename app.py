@@ -58,14 +58,14 @@ st.markdown("""
         text-align: center;
     }
     
-    /* Sidebar personalizzata come lo studio di Silente */
+    /* Sidebar personalizzata */
     [data-testid="stSidebar"] {
         background-color: #0f0c09 !important;
         border-right: 3px double #8c6d3d !important;
     }
     
     /* Input di testo stile pietra/pergamena scura */
-    input {
+    input, select, textarea {
         background-color: #261f18 !important;
         color: #ffcc00 !important;
         border: 1px solid #8c6d3d !important;
@@ -207,14 +207,15 @@ elif schermata == "📅 Mappa del Malandrino":
         </style>
     """, unsafe_allow_html=True)
     
+    # Nome variabile corretto uniformemente su 'risultato_cal'
     risultato_cal = calendar(
         events=st.session_state.eventi_magici,
         options=opzioni_calendario,
         key="calendario_hogwarts_premium"
     )
     
-    if resultado_cal.get("eventChange"):
-        ev_modificato = resultado_cal["eventChange"]["event"]
+    if risultato_cal.get("eventChange"):
+        ev_modificato = risultato_cal["eventChange"]["event"]
         for ev in st.session_state.eventi_magici:
             if str(ev["id"]) == str(ev_modificato["id"]):
                 ev["start"] = ev_modificato["start"]
@@ -222,13 +223,9 @@ elif schermata == "📅 Mappa del Malandrino":
         st.success("Il flusso del tempo è stato alterato con successo! ✨")
         st.rerun()
         
-    if resultado_cal.get("eventClick"):
-        ev_cliccato = resultado_cal["eventClick"]["event"]
+    if risultato_cal.get("eventClick"):
+        ev_cliccato = risultato_cal["eventClick"]["event"]
         st.info(f"🔮 **Pergamena di Rivelazione:** {ev_cliccato['title']} (Inizio programmato: {ev_cliccato['start']})")
 
 # ---------------------------------------------------------
 # 3. PAGINA GESTIONE: DECRETI DIDATTICI
-# ---------------------------------------------------------
-
-        
-
