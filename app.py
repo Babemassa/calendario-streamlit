@@ -30,24 +30,20 @@ if "membri_weasley" not in st.session_state:
 if "pagina_attiva" not in st.session_state:
     st.session_state.pagina_attiva = "🏠 Sala Comune"
 
-# 3. INIEZIONE CSS GLOBALE - URL GOOGLE FONTS COMPLETO E FORZATURA TOTALE
+# 3. INIEZIONE CSS GLOBALE - URL GOOGLE FONTS COMPLETO E FORZATURA TOTALE FONT HARRY POTTER
 st.markdown("""
     <style>
-    /* Caricamento corretto dei Font da Google Fonts */
     @import url('https://googleapis.com');
     
-    /* 1. Sfondo Notte Magica globale */
     .stApp {
         background: radial-gradient(circle, #1a1510 0%, #0d0a08 100%) !important;
     }
     
-    /* 2. Forzatura Universale del carattere Serif su TUTTA la pagina e i componenti interni di Streamlit */
-    html, body, [data-testid="stAppViewContainer"], [class*="st-emotion-cache"] {
+    html, body, [data-testid="stAppViewContainer"], [class*="st-emotion-cache"], .stMarkdown, p, span, label, li {
         font-family: 'Goudy Bookletter 1911', Georgia, serif !important;
         color: #e2d1b7 !important;
     }
     
-    /* 3. Titoli in stile Intarsio Dorato della saga */
     h1, h2, h3, [class*="st-emotion-cache"] h1, [class*="st-emotion-cache"] h2, [class*="st-emotion-cache"] h3 {
         font-family: 'Cinzel Decorative', Georgia, serif !important;
         color: #ffcc00 !important;
@@ -57,21 +53,18 @@ st.markdown("""
         text-align: center;
     }
     
-    /* 4. Menu e Sidebar nello stile dello studio di Albus Silente */
     [data-testid="stSidebar"], [data-testid="stSidebar"] *, [data-testid="stSidebar"] span {
         background-color: #0f0c09 !important;
         border-right: 1px double #8c6d3d !important;
         font-family: 'Goudy Bookletter 1911', serif !important;
     }
     
-    /* 5. Input di testo, Menu a tendina e Selettori stile pietra/pergamena scura */
     input, select, textarea, div[data-baseweb="select"] *, option {
         font-family: 'Goudy Bookletter 1911', serif !important;
         background-color: #261f18 !important;
         color: #ffcc00 !important;
     }
     
-    /* 6. Pulsanti di interazione trasmutati in Sigilli Runici */
     .stButton>button, .stButton>button * {
         font-family: 'MedievalSharp', cursive !important;
         background: linear-gradient(135deg, #8c6d3d 0%, #594223 100%) !important;
@@ -90,7 +83,6 @@ st.markdown("""
         color: #000000 !important;
     }
     
-    /* Disattiva intestazioni e loghi moderni non magici */
     #MainMenu, footer, header {visibility: hidden;}
     </style>
 """, unsafe_allow_html=True)
@@ -218,3 +210,12 @@ elif schermata == "📅 Mappa del Malandrino":
         ev_modificato = risultato_cal["eventChange"]["event"]
         for ev in st.session_state.eventi_magici:
             if str(ev["id"]) == str(ev_modificato["id"]):
+                ev["start"] = ev_modificato["start"]
+                ev["end"] = ev_modificato.get("end", ev_modificato["start"])
+        st.success("Il flusso del tempo è stato alterato con successo! ✨")
+        st.rerun()
+        
+    if risultato_cal.get("eventClick"):
+        ev_cliccato = risultato_cal["eventClick"]["event"]
+        st.info(f"🔮 **Pergamena di Rivelazione:** {ev_cliccato['title']} (Inizio programmato: {ev_cliccato['start']})")
+
