@@ -30,26 +30,25 @@ if "membri_weasley" not in st.session_state:
 if "pagina_attiva" not in st.session_state:
     st.session_state.pagina_attiva = "🏠 Sala Comune"
 
-# 3. INIEZIONE CSS: Stile Totale Harry Potter (Font, Bordi in Oro, Sfondi Pergamena Scura)
+# 3. INIEZIONE CSS GLOBALE - FORZATURA TOTALE FONT HARRY POTTER
 st.markdown("""
     <style>
+    /* Caricamento corretto dei Font da Google Fonts */
     @import url('https://googleapis.com');
     
-    /* Sfondo Globale: Notte Magica a Hogwarts */
+    /* 1. Sfondo Notte Magica globale */
     .stApp {
-        background: radial-gradient(circle, #1a1510 0%, #0d0a08 100%);
+        background: radial-gradient(circle, #1a1510 0%, #0d0a08 100%) !important;
+    }
+    
+    /* 2. Forzatura Universale del carattere Serif su TUTTA la pagina e i componenti interni di Streamlit */
+    html, body, [data-testid="stAppViewContainer"], [class*="st-emotion-cache"] {
+        font-family: 'Goudy Bookletter 1911', Georgia, serif !important;
         color: #e2d1b7 !important;
     }
     
-    /* Font dei testi e paragrafi */
-    p, span, label, li {
-        font-family: 'Goudy Bookletter 1911', serif !important;
-        font-size: 1.15rem !important;
-        color: #e2d1b7 !important;
-    }
-    
-    /* Titoli stile Pergamena Antica ed Oro */
-    h1, h2, h3 {
+    /* 3. Titoli in stile Intarsio Dorato della saga */
+    h1, h2, h3, [class*="st-emotion-cache"] h1, [class*="st-emotion-cache"] h2, [class*="st-emotion-cache"] h3 {
         font-family: 'Cinzel Decorative', Georgia, serif !important;
         color: #ffcc00 !important;
         text-shadow: 3px 3px 6px #000000, 0 0 15px rgba(255, 204, 0, 0.4);
@@ -58,21 +57,22 @@ st.markdown("""
         text-align: center;
     }
     
-    /* Sidebar personalizzata */
-    [data-testid="stSidebar"] {
+    /* 4. Menu e Sidebar nello stile dello studio di Albus Silente */
+    [data-testid="stSidebar"], [data-testid="stSidebar"] *, [data-testid="stSidebar"] span {
         background-color: #0f0c09 !important;
-        border-right: 3px double #8c6d3d !important;
+        border-right: 1px double #8c6d3d !important;
+        font-family: 'Goudy Bookletter 1911', serif !important;
     }
     
-    /* Input di testo stile pietra/pergamena scura */
-    input, select, textarea {
+    /* 5. Input di testo, Menu a tendina e Selettori stile pietra/pergamena scura */
+    input, select, textarea, div[data-baseweb="select"] *, option {
+        font-family: 'Goudy Bookletter 1911', serif !important;
         background-color: #261f18 !important;
         color: #ffcc00 !important;
-        border: 1px solid #8c6d3d !important;
     }
     
-    /* Stile dei Pulsanti trasmutati in sigilli dorati */
-    .stButton>button {
+    /* 6. Pulsanti di interazione trasmutati in Sigilli Runici */
+    .stButton>button, .stButton>button * {
         font-family: 'MedievalSharp', cursive !important;
         background: linear-gradient(135deg, #8c6d3d 0%, #594223 100%) !important;
         color: #ffffff !important;
@@ -80,16 +80,17 @@ st.markdown("""
         border-radius: 8px !important;
         box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.7);
         transition: all 0.3s ease;
-        font-size: 1.1rem !important;
     }
     .stButton>button:hover {
         background: linear-gradient(135deg, #ffcc00 0%, #8c6d3d 100%) !important;
-        color: #000000 !important;
         box-shadow: 0px 0px 15px #ffcc00;
         transform: scale(1.02);
     }
+    .stButton>button:hover * {
+        color: #000000 !important;
+    }
     
-    /* Nascondi elementi standard Streamlit non magici */
+    /* Disattiva intestazioni e loghi moderni non magici */
     #MainMenu, footer, header {visibility: hidden;}
     </style>
 """, unsafe_allow_html=True)
@@ -163,7 +164,7 @@ if schermata == "🏠 Sala Comune":
     )
     st.plotly_chart(fig, use_container_width=True)
     
-    st.markdown("### 🪄 Incantesimo di Localizzazione Homonculous")
+    st.markdown("<h3>🪄 Incantesimo di Localizzazione Homonculous</h3>", unsafe_allow_html=True)
     col1, col2 = st.columns(2)
     with col1:
         chi = st.selectbox("Scegli la strega o il mago:", list(st.session_state.membri_weasley.keys()))
@@ -197,17 +198,16 @@ elif schermata == "📅 Mappa del Malandrino":
     
     st.markdown("""
         <style>
-        .fc { background: #1c1510 !important; color: #ffcc00 !important; font-family: 'Goudy Bookletter 1911', serif; border: 1px solid #8c6d3d; }
-        .fc-col-header-cell { background: #2d2218 !important; color: #ffcc00 !important; font-family: 'Cinzel Decorative' !important; }
+        .fc { background: #1c1510 !important; color: #ffcc00 !important; font-family: 'Goudy Bookletter 1911', serif !important; border: 1px solid #8c6d3d; }
+        .fc-col-header-cell { background: #2d2218 !important; color: #ffcc00 !important; font-family: 'Cinzel Decorative', serif !important; }
         .fc-daygrid-day { border: 1px solid #3d2d1d !important; }
         .fc-day-today { background: rgba(255, 204, 0, 0.15) !important; }
-        .fc-button { background: #594223 !important; border: 1px solid #ffcc00 !important; color: white !important; }
+        .fc-button { background: #594223 !important; border: 1px solid #ffcc00 !important; color: white !important; font-family: 'MedievalSharp', cursive !important; }
         .fc-button-active { background: #ffcc00 !important; color: black !important; }
-        .fc-event { border-radius: 4px !important; font-weight: bold !important; padding: 2px !important; }
+        .fc-event { border-radius: 4px !important; font-weight: bold !important; padding: 2px !important; font-family: 'Goudy Bookletter 1911', serif !important; }
         </style>
     """, unsafe_allow_html=True)
     
-    # Nome variabile corretto uniformemente su 'risultato_cal'
     risultato_cal = calendar(
         events=st.session_state.eventi_magici,
         options=opzioni_calendario,
@@ -218,14 +218,7 @@ elif schermata == "📅 Mappa del Malandrino":
         ev_modificato = risultato_cal["eventChange"]["event"]
         for ev in st.session_state.eventi_magici:
             if str(ev["id"]) == str(ev_modificato["id"]):
-                ev["start"] = ev_modificato["start"]
-                ev["end"] = ev_modificato.get("end", ev_modificato["start"])
-        st.success("Il flusso del tempo è stato alterato con successo! ✨")
-        st.rerun()
-        
-    if risultato_cal.get("eventClick"):
-        ev_cliccato = risultato_cal["eventClick"]["event"]
-        st.info(f"🔮 **Pergamena di Rivelazione:** {ev_cliccato['title']} (Inizio programmato: {ev_cliccato['start']})")
+
 
 # ---------------------------------------------------------
 # 3. PAGINA GESTIONE: DECRETI DIDATTICI
