@@ -30,7 +30,7 @@ if "membri_weasley" not in st.session_state:
 if "pagina_attiva" not in st.session_state:
     st.session_state.pagina_attiva = "🏠 Sala Comune"
 
-# 3. INIEZIONE CSS GLOBALE - FORZATURA TOTALE FONT HARRY POTTER
+# 3. INIEZIONE CSS GLOBALE - URL GOOGLE FONTS COMPLETO E FORZATURA TOTALE
 st.markdown("""
     <style>
     /* Caricamento corretto dei Font da Google Fonts */
@@ -218,8 +218,3 @@ elif schermata == "📅 Mappa del Malandrino":
         ev_modificato = risultato_cal["eventChange"]["event"]
         for ev in st.session_state.eventi_magici:
             if str(ev["id"]) == str(ev_modificato["id"]):
-
-
-# ---------------------------------------------------------
-# 3. PAGINA GESTIONE: DECRETI DIDATTICI
-
