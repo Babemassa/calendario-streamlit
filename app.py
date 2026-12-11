@@ -14,9 +14,9 @@ st.set_page_config(
 # 2. Inizializzazione dello Stato Magico
 if "eventi_magici" not in st.session_state:
     st.session_state.eventi_magici = [
-        {"id": 1, "title": "⚡ Compleanno di Harry Potter", "start": "2026-07-31", "end": "2026-07-31", "color": "#740001"},
-        {"id": 2, "title": "🚂 Espresso per Hogwarts - Binario 9¾", "start": "2026-09-01T11:00:00", "end": "2026-09-01T17:00:00", "color": "#220f06"},
-        {"id": 3, "title": "🎃 Banchetto di Halloween in Sala Grande", "start": "2026-10-31T18:00:00", "end": "2026-10-31T23:00:00", "color": "#e67e22"},
+        {"id": 1, "title": "⚡ Compleanno di Harry Potter", "start": "2027-07-31", "end": "2027-07-31", "color": "#740001"},
+        {"id": 2, "title": "🚂 Espresso per Hogwarts - Binario 9¾", "start": "2027-09-01T11:00:00", "end": "2027-09-01T17:00:00", "color": "#220f06"},
+        {"id": 3, "title": "🎃 Banchetto di Halloween in Sala Grande", "start": "2027-10-31T18:00:00", "end": "2027-10-31T23:00:00", "color": "#e67e22"},
     ]
 
 if "membri_weasley" not in st.session_state:
@@ -27,6 +27,7 @@ if "membri_weasley" not in st.session_state:
         "Harry": "Hogwarts 🏰"
     }
 
+# Allineamento rigoroso del nome della pagina iniziale
 if "pagina_attiva" not in st.session_state:
     st.session_state.pagina_attiva = "🏠 Sala Comune"
 
@@ -55,19 +56,20 @@ st.markdown("""
         text-shadow: 3px 3px 6px #000000, 0 0 15px rgba(255, 204, 0, 0.4);
         font-weight: 700 !important;
         letter-spacing: 2px;
+        text-align: center;
     }
     
-    /* Sidebar personalizzata come il pensatoio o studio di Silente */
+    /* Sidebar personalizzata come lo studio di Silente */
     [data-testid="stSidebar"] {
         background-color: #0f0c09 !important;
         border-right: 3px double #8c6d3d !important;
     }
     
-    /* Scatole di testo e input stile pergamena */
-    div data-baseweb="input" {
+    /* Input di testo stile pietra/pergamena scura */
+    input {
         background-color: #261f18 !important;
-        border: 1px solid #ffcc00 !important;
         color: #ffcc00 !important;
+        border: 1px solid #8c6d3d !important;
     }
     
     /* Stile dei Pulsanti trasmutati in sigilli dorati */
@@ -94,11 +96,12 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # --- SIDEBAR: Navigazione fra i Capitoli ---
-st.sidebar.markdown("<h2 style='font-size: 1.5rem; text-align : center;'>📜 Indice Magico</h2>", unsafe_allow_html=True)
+st.sidebar.markdown("<h2 style='font-size: 1.5rem; text-align: center;'>📜 Indice Magico</h2>", unsafe_allow_html=True)
 
 def aggiorna_da_sidebar():
     st.session_state.pagina_attiva = st.session_state.scelta_sidebar
 
+# Lista delle pagine perfettamente identica ovunque per evitare errori di indice
 pagine_disponibili = ["🏠 Sala Comune", "📅 Mappa del Malandrino", "⚙️ Decreto Didattico"]
 
 schermata = st.sidebar.radio(
@@ -127,7 +130,7 @@ if schermata == "🏠 Sala Comune":
             st.rerun()
     st.markdown("<br>", unsafe_allow_html=True)
 
-    # Costruzione Quadrante Orologio Weasley Rustico/Astronomico
+    # Costruzione Quadrante Orologio Weasley
     posizioni = ["Casa 🏡", "Hogwarts 🏰", "Lavoro 💼", "Ministero 🏛️", "Negozio 🎭", "Quidditch 🧹", "In Viaggio 🌍", "Pericolo Mortale 🐉", "Prigione ⛓️"]
     num_posizioni = len(posizioni)
     
@@ -149,16 +152,16 @@ if schermata == "🏠 Sala Comune":
             fig.add_trace(go.Scatterpolar(
                 r=[0, 0.75], theta=[ang, ang], mode="lines+markers+text",
                 name=membro, 
-                line=dict(width=3, color=colori_magici[i % len(colori_magici)], dash="solid"),
+                line=dict(width=3, color=colori_magici[i % len(colori_magici)]),
                 text=["", f"✨ {membro}"], textposition="top center",
-                textfont=dict(family="MedievalSharp", color="#e2d1b7")
+                textfont=dict(family="Goudy Bookletter 1911", color="#e2d1b7")
             ))
             
     fig.update_layout(
         polar=dict(
             angularaxis=dict(showgrid=True, gridcolor="#3d2d1d", showticklabels=False, ticks=""),
             radialaxis=dict(showgrid=False, showticklabels=False, ticks=""),
-            bgcolor="#15100c" # Sfondo interno quadrante scuro
+            bgcolor="#15100c"
         ),
         showlegend=True, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", height=500
     )
@@ -197,7 +200,7 @@ elif schermata == "📅 Mappa del Malandrino":
         "initialView": "dayGridMonth"
     }
     
-    # CSS Iniettato per allineare i colori interni di FullCalendar allo stile Hogwarts
+    # Integrazione grafica di FullCalendar nello stile Hogwarts scuro
     st.markdown("""
         <style>
         .fc { background: #1c1510 !important; color: #ffcc00 !important; font-family: 'Goudy Bookletter 1911', serif; border: 1px solid #8c6d3d; }
@@ -206,6 +209,7 @@ elif schermata == "📅 Mappa del Malandrino":
         .fc-day-today { background: rgba(255, 204, 0, 0.15) !important; }
         .fc-button { background: #594223 !important; border: 1px solid #ffcc00 !important; color: white !important; }
         .fc-button-active { background: #ffcc00 !important; color: black !important; }
+        .fc-event { border-radius: 4px !important; font-weight: bold !important; padding: 2px !important; }
         </style>
     """, unsafe_allow_html=True)
     
@@ -215,8 +219,8 @@ elif schermata == "📅 Mappa del Malandrino":
         key="calendario_hogwarts_premium"
     )
     
-    if risultato_cal.get("eventChange"):
-        ev_modificato = risultato_cal["eventChange"]["event"]
+    if resultado_cal.get("eventChange"):
+        ev_modificato = resultado_cal["eventChange"]["event"]
         for ev in st.session_state.eventi_magici:
             if str(ev["id"]) == str(ev_modificato["id"]):
                 ev["start"] = ev_modificato["start"]
@@ -224,5 +228,4 @@ elif schermata == "📅 Mappa del Malandrino":
         st.success("Il flusso del tempo è stato alterato con successo! ✨")
         st.rerun()
         
-    if risultato_cal.get("eventClick"):
-        ev_cliccato = risultato_cal["eventClick"]["event"]
+    if resultado_cal.get("eventClick"):
