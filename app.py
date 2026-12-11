@@ -30,20 +30,23 @@ if "membri_weasley" not in st.session_state:
 if "pagina_attiva" not in st.session_state:
     st.session_state.pagina_attiva = "🏠 Sala Comune"
 
-# 3. INIEZIONE CSS GLOBALE - URL GOOGLE FONTS COMPLETO E FORZATURA TOTALE FONT HARRY POTTER
+# 3. INIEZIONE CSS GLOBALE - EMULAZIONE TOTALE HARRY POTTER
 st.markdown("""
     <style>
     @import url('https://googleapis.com');
     
+    /* Sfondo pergamena scura globale */
     .stApp {
         background: radial-gradient(circle, #1a1510 0%, #0d0a08 100%) !important;
     }
     
-    html, body, [data-testid="stAppViewContainer"], [class*="st-emotion-cache"], .stMarkdown, p, span, label, li {
+    /* Sovrascrittura universale dei font di Streamlit */
+    html, body, [data-testid="stAppViewContainer"], [class*="st-emotion-cache"], p, span, label, li {
         font-family: 'Goudy Bookletter 1911', Georgia, serif !important;
         color: #e2d1b7 !important;
     }
     
+    /* Titoli cerimoniali in oro con ombreggiatura marcata */
     h1, h2, h3, [class*="st-emotion-cache"] h1, [class*="st-emotion-cache"] h2, [class*="st-emotion-cache"] h3 {
         font-family: 'Cinzel Decorative', Georgia, serif !important;
         color: #ffcc00 !important;
@@ -53,18 +56,21 @@ st.markdown("""
         text-align: center;
     }
     
+    /* Sidebar in stile studio di Silente */
     [data-testid="stSidebar"], [data-testid="stSidebar"] *, [data-testid="stSidebar"] span {
         background-color: #0f0c09 !important;
         border-right: 1px double #8c6d3d !important;
         font-family: 'Goudy Bookletter 1911', serif !important;
     }
     
+    /* Menu a tendina e campi di input */
     input, select, textarea, div[data-baseweb="select"] *, option {
         font-family: 'Goudy Bookletter 1911', serif !important;
         background-color: #261f18 !important;
         color: #ffcc00 !important;
     }
     
+    /* Pulsanti runici con effetto bagliore */
     .stButton>button, .stButton>button * {
         font-family: 'MedievalSharp', cursive !important;
         background: linear-gradient(135deg, #8c6d3d 0%, #594223 100%) !important;
@@ -87,7 +93,7 @@ st.markdown("""
     </style>
 """, unsafe_allow_html=True)
 
-# --- SIDEBAR: Navigazione fra i Capitoli ---
+# --- SIDEBAR: Navigazione delle Pagine ---
 st.sidebar.markdown("<h2 style='font-size: 1.5rem; text-align: center;'>📜 Indice Magico</h2>", unsafe_allow_html=True)
 
 def aggiorna_da_sidebar():
@@ -112,7 +118,7 @@ if schermata == "🏠 Sala Comune":
     st.markdown("<h1>🕰️ L'Orologio della Famiglia Weasley</h1>", unsafe_allow_html=True)
     st.markdown("<p style='text-align: center; font-style: italic; color: #b89c72;'>Un antico manufatto che rivela la posizione esatta di ogni anima della casata.</p>", unsafe_allow_html=True)
     
-    # Passaporta Rapida per il Calendario
+    # Passaporta per il Calendario
     st.markdown("<br>", unsafe_allow_html=True)
     c1, c2, c3 = st.columns([1, 2, 1])
     with c2:
@@ -121,7 +127,6 @@ if schermata == "🏠 Sala Comune":
             st.rerun()
     st.markdown("<br>", unsafe_allow_html=True)
 
-    # Costruzione Quadrante Orologio Weasley
     posizioni = ["Casa 🏡", "Hogwarts 🏰", "Lavoro 💼", "Ministero 🏛️", "Negozio 🎭", "Quidditch 🧹", "In Viaggio 🌍", "Pericolo Mortale 🐉", "Prigione ⛓️"]
     num_posizioni = len(posizioni)
     
@@ -173,7 +178,7 @@ if schermata == "🏠 Sala Comune":
 # ---------------------------------------------------------
 elif schermata == "📅 Mappa del Malandrino":
     st.markdown("<h1>🐾 Mappa del Malandrino delle Scadenze</h1>", unsafe_allow_html=True)
-    st.markdown("<p style='text-align: center; font-style: italic; color: #b89c72;'>\"Giuro solennemente di non avere buone intenzioni.\" Trascina i tuoi impegni magici per mutare il tempo.</p>", unsafe_allow_html=True)
+    st.markdown("<p style='text-align: center; font-style: italic; color: #b89c72;'>\"Giuro solennemente di non avere buone intenzioni.\" Modifica o trascina i tuoi impegni magici.</p>", unsafe_allow_html=True)
     
     opzioni_calendario = {
         "editable": True,
@@ -206,7 +211,7 @@ elif schermata == "📅 Mappa del Malandrino":
         key="calendario_hogwarts_premium"
     )
     
-    if risultato_cal.get("eventChange"):
+    if resultado_cal.get("eventChange"):
         ev_modificato = risultato_cal["eventChange"]["event"]
         for ev in st.session_state.eventi_magici:
             if str(ev["id"]) == str(ev_modificato["id"]):
@@ -216,6 +221,4 @@ elif schermata == "📅 Mappa del Malandrino":
         st.rerun()
         
     if risultato_cal.get("eventClick"):
-        ev_cliccato = risultato_cal["eventClick"]["event"]
-        st.info(f"🔮 **Pergamena di Rivelazione:** {ev_cliccato['title']} (Inizio programmato: {ev_cliccato['start']})")
 
